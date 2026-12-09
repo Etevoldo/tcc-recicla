@@ -21,7 +21,6 @@ export type RecyclingCode = (typeof RECYCLING_CODE_VALUES)[number]
 export type Buyer = {
   id: number
   name: string
-  cpf: string
   email: string
   phoneNumber: string
   cep: string
@@ -29,23 +28,18 @@ export type Buyer = {
   addressNumber: string
 }
 
-export type OfferNested = {
-  price: number
-  BuyerId?: number
-  ProductId?: number
+export type ProductOwner = {
+  id: number
+  name: string
 }
 
 export type Product = {
   id: number
   name: string
   recicling_code: RecyclingCode
-  Offer?: OfferNested
-}
-
-export type Offer = {
-  BuyerId: number
-  ProductId: number
-  price: number
+  ownerId?: number | null
+  owner?: ProductOwner | null
+  price?: number | null
 }
 
 export type BuyerInput = Omit<Buyer, 'id'>
@@ -53,6 +47,7 @@ export type BuyerInput = Omit<Buyer, 'id'>
 export type ProductInput = {
   name: string
   recicling_code: RecyclingCode
+  price: number
 }
 
 export type BuyerWithProducts = Buyer & {
@@ -65,6 +60,5 @@ export type SearchResult = {
 }
 
 export function productPrice(product: Product): number | undefined {
-  const price = product.Offer?.price
-  return typeof price === 'number' ? price : undefined
+  return typeof product.price === 'number' ? product.price : undefined
 }

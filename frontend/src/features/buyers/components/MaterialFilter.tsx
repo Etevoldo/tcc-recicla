@@ -1,47 +1,46 @@
-import { cn } from '../../../lib/cn'
-import { getRecyclingCode } from '../constants/recyclingCodes'
+import { formatRecyclingOption, RECYCLING_CODES } from '../constants/recyclingCodes'
 import type { RecyclingCode } from '../types'
+import { FilterSelect } from './FilterSelect'
+
+const SWATCH: Record<RecyclingCode, string> = {
+  AZUL: 'bg-blue-500',
+  VERDE: 'bg-green-600',
+  AMARELO: 'bg-yellow-400',
+  PRETO: 'bg-stone-800',
+  LARANJA: 'bg-orange-500',
+  BRANCO: 'bg-slate-200 ring-1 ring-stone-300',
+  ROXO: 'bg-purple-500',
+  MARROM: 'bg-amber-800',
+  PET: 'bg-cyan-500',
+  PEAD: 'bg-teal-500',
+  PVC: 'bg-indigo-500',
+  PEBD: 'bg-sky-400',
+  PP: 'bg-lime-500',
+  PS: 'bg-pink-500',
+  O: 'bg-stone-400',
+}
 
 export function MaterialFilter({
-  codes,
   value,
   onChange,
 }: {
-  codes: RecyclingCode[]
   value: RecyclingCode | 'ALL'
   onChange: (value: RecyclingCode | 'ALL') => void
 }) {
-  if (codes.length === 0) return null
-
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por material">
-      <button
-        type="button"
-        onClick={() => onChange('ALL')}
-        className={cn(
-          'rounded-full px-3 py-1 text-xs font-semibold',
-          value === 'ALL' ? 'bg-green-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200',
-        )}
-      >
-        Todos
-      </button>
-      {codes.map((code) => {
-        const info = getRecyclingCode(code)
-        return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => onChange(code)}
-            className={cn(
-              'rounded-full px-3 py-1 text-xs font-semibold',
-              value === code ? 'ring-2 ring-green-800 ring-offset-2' : '',
-              info.className,
-            )}
-          >
-            {info.label}
-          </button>
-        )
-      })}
-    </div>
+    <FilterSelect
+      id="filtro-material"
+      label="Material"
+      value={value}
+      onChange={(next) => onChange(next as RecyclingCode | 'ALL')}
+      options={[
+        { value: 'ALL', label: 'Todos' },
+        ...RECYCLING_CODES.map((info) => ({
+          value: info.code,
+          label: formatRecyclingOption(info),
+          swatch: SWATCH[info.code],
+        })),
+      ]}
+    />
   )
 }
