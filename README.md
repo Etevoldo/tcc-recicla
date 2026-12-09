@@ -3,6 +3,7 @@
 O **Recicla** é uma plataforma desenvolvida como Trabalho de Conclusão de Curso (TCC), com foco em sustentabilidade e incentivo à reciclagem, conectando usuários por meio de um marketplace.
 
 Login Admin Teste
+
 admin@recicla.com 
 admin123
 
